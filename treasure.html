@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TREASURE — Members & Media</title>
+  <meta name="description" content="TREASURE — member list, positions and media (official MV + audio preview)." />
+  <meta name="author" content="Your Name" />
+
+  <style>
+    :root{
+      --bg: #f4f8fc;
+      --card: #fff;
+      --accent: #0d47a1;
+      --muted: #6b7280;
+      --radius: 10px;
+      --shadow: 0 8px 28px rgba(13,47,161,0.06);
+      --gap: 18px;
+      --max-width: 1100px;
+      --focus: 3px solid rgba(13,71,161,0.15);
+    }
+
+    /* Reset & base */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:#111827;
+      padding:24px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      display:flex;
+      justify-content:center;
+    }
+
+    .wrap{width:100%;max-width:var(--max-width)}
+
+    /* Skip link for keyboard users */
+    .skip-link{
+      position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;
+    }
+    .skip-link:focus{
+      left:1rem;top:1rem;width:auto;height:auto;padding:.5rem .75rem;background:#000;color:#fff;border-radius:6px;z-index:9999;
+    }
+
+    header{margin-bottom:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+    header h1{margin:0;color:var(--accent);font-size:1.5rem}
+    header p{margin:0;color:var(--muted);font-size:.95rem}
+
+    /* Layout */
+    .container{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:var(--gap);
+    }
+    @media (max-width:980px){ .container{ grid-template-columns: 1fr } }
+
+    /* Table card */
+    .card{
+      background:var(--card);
+      padding:16px;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      border-radius:8px;
+      overflow:hidden;
+      background:transparent;
+    }
+    thead th{
+      background:linear-gradient(180deg,#eaf4ff,#e3f2fd);
+      color:#0b4ea0;
+      text-align:left;
+      font-weight:600;
+      padding:12px 14px;
+      font-size:14px;
+    }
+    tbody td{
+      padding:12px 14px;
+      border-bottom:1px solid #f1f5f9;
+      font-size:14px;
+      color:#111827;
+    }
+    tbody tr:hover{ background:#fbfeff }
+
+    caption{
+      caption-side:top;
+      text-align:left;
+      font-weight:600;
+      padding:0 0 8px 0;
+      color:#0b4ea0;
+    }
+
+    /* Media column */
+    .media-card{ display:flex;flex-direction:column; gap:12px }
+    .video-wrap{ position:relative;padding-bottom:56.25%;height:0;border-radius:8px;overflow:hidden;background:#000 }
+    .video-wrap iframe{ position:absolute;left:0;top:0;width:100%;height:100%;border:0 }
+
+    .audio-block{ display:flex;flex-direction:column;gap:10px }
+    .audio-title{ font-weight:600;color:var(--accent);font-size:14px }
+    .controls{ display:flex;gap:8px;flex-wrap:wrap }
+    .btn{
+      display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .75rem;border-radius:8px;border:1px solid rgba(0,0,0,0.06);
+      background:#fff;cursor:pointer;font-size:14px;
+      box-shadow:0 2px 6px rgba(2,6,23,0.04);transition:transform .12s ease,box-shadow .12s;
+    }
+    .btn:hover{ transform:translateY(-3px); box-shadow:0 6px 18px rgba(2,6,23,0.08) }
+    .btn:active{ transform:translateY(0) }
+
+    a{ color:var(--accent); text-decoration:underline }
+    a:focus{ outline:var(--focus); outline-offset:4px; border-radius:6px }
+
+    /* Focus visibility */
+    :focus{ outline:none }
+    :focus-visible{ outline:var(--focus); outline-offset:3px; border-radius:6px }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion:reduce){
+      *{transition:none!important}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#members-table">Skip to members</a>
+
+  <div class="wrap" role="main">
+    <header>
+      <div>
+        <h1>TREASURE</h1>
+        <p>Members, positions and media — fan reference</p>
+      </div>
+      <div aria-hidden="true"><small style="color:var(--muted)">Updated: <span id="updated-year"></span></small></div>
+    </header>
+
+    <section class="container" aria-labelledby="treasure-heading">
+      <!-- Members table -->
+      <div class="card" id="members" aria-labelledby="members-heading">
+        <h2 id="members-heading" style="margin-top:0">Members & Positions</h2>
+
+        <figure>
+          <table id="members-table" aria-describedby="members-desc">
+            <caption>Treasure members and main positions</caption>
+            <thead>
+              <tr>
+                <th scope="col">Member</th>
+                <th scope="col">Korean name</th>
+                <th scope="col">Position(s)</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Hyunsuk</td><td>현석</td><td>Leader · Rapper · Dancer</td><td>Co-leader, charismatic performer.</td></tr>
+              <tr><td>Jihoon</td><td>지훈</td><td>Leader · Lead Vocalist · Dancer</td><td>Co-leader and lead dancer.</td></tr>
+              <tr><td>Yoshi</td><td>요시</td><td>Rapper · Lyricist</td><td>Writes and composes rap parts.</td></tr>
+              <tr><td>Junkyu</td><td>준규</td><td>Main Vocalist</td><td>Powerful vocals and visuals.</td></tr>
+              <tr><td>Yoon Jae-hyuk</td><td>윤재혁</td><td>Vocalist · Dancer</td><td>Charming visuals and stable voice.</td></tr>
+              <tr><td>Asahi</td><td>아사히</td><td>Vocalist · Composer</td><td>Produces and composes songs.</td></tr>
+              <tr><td>Doyoung</td><td>도영</td><td>Lead Dancer · Vocalist</td><td>Bright personality, strong dancer.</td></tr>
+              <tr><td>Haruto</td><td>하루토</td><td>Main Rapper · Visual</td><td>Deep voice, Japanese member.</td></tr>
+              <tr><td>Park Jeongwoo</td><td>박정우</td><td>Main Vocalist</td><td>Emotional tone and control.</td></tr>
+              <tr><td>So Junghwan</td><td>소정환</td><td>Lead Dancer · Vocalist · Maknae</td><td>Youngest, known for strong dancing.</td></tr>
+            </tbody>
+          </table>
+          <figcaption id="members-desc" style="color:var(--muted);margin-top:.6rem;font-size:.95rem">
+            Positions and short notes for each member. Content for reference only — verify with official sources if needed.
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Media column -->
+      <aside class="media-card" aria-labelledby="media-heading">
+        <div class="card" id="media" aria-labelledby="media-heading">
+          <h2 id="media-heading" style="margin-top:0">Media</h2>
+
+          <!-- Responsive video embed (lazy load) -->
+          <div class="video-wrap" role="region" aria-label="Official music video">
+            <iframe loading="lazy"
+                    src="https://www.youtube.com/embed/PH0b0zpZzDA?rel=0"
+                    title="TREASURE — BONA BONA (Official MV)"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+            </iframe>
+          </div>
+
+          <!-- Audio preview -->
+          <div class="audio-block" aria-live="polite">
+            <div class="audio-title">Audio Preview — “BONA BONA” (30s sample)</div>
+
+            <audio id="audio-player" controls preload="none">
+              <source src="https://samplelib.com/lib/preview/mp3/sample-9s.mp3" type="audio/mpeg">
+              Your browser does not support the audio element. <a href="https://samplelib.com/lib/preview/mp3/sample-9s.mp3">Download audio</a>.
+            </audio>
+
+            <div class="controls" role="group" aria-label="Sample controls">
+              <button class="btn" id="play-sample" type="button">Play 30s Sample</button>
+              <button class="btn" id="pause" type="button">Pause</button>
+              <button class="btn" id="stop" type="button">Stop</button>
+            </div>
+
+            <div id="playback-status" style="color:var(--muted);font-size:13px">Ready</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <footer style="margin-top:18px;color:var(--muted);font-size:.95rem;text-align:center">
+      © <span id="year"></span> TREASURE fan reference
+    </footer>
+  </div>
+
+  <script>
+    // Small progressive enhancement script for audio sample control
+    (function () {
+      const audio = document.getElementById('audio-player');
+      const playBtn = document.getElementById('play-sample');
+      const pauseBtn = document.getElementById('pause');
+      const stopBtn = document.getElementById('stop');
+      const status = document.getElementById('playback-status');
+      const year = document.getElementById('year');
+      const updated = document.getElementById('updated-year');
+
+      let sampleTimer = null;
+      const SAMPLE_MS = 30_000; // 30 seconds
+
+      year.textContent = new Date().getFullYear();
+      if (updated) updated.textContent = new Date().getFullYear();
+
+      function setStatus(text) {
+        status.textContent = text;
+      }
+
+      function clearSampleTimer() {
+        if (sampleTimer) {
+          clearTimeout(sampleTimer);
+          sampleTimer = null;
+        }
+      }
+
+      function playSample() {
+        if (!audio) return;
+        // Reset to start and play
+        audio.currentTime = 0;
+        audio.play().then(() => {
+          setStatus('Playing 30s sample…');
+          // Clear any previous timer and set a new one
+          clearSampleTimer();
+          sampleTimer = setTimeout(() => {
+            if (!audio.paused) audio.pause();
+            setStatus('Sample ended (30s)');
+            sampleTimer = null;
+          }, SAMPLE_MS);
+        }).catch((err) => {
+          console.warn('Playback failed:', err);
+          setStatus('Playback blocked — press play manually.');
+        });
+      }
+
+      function pauseAudio() {
+        if (!audio) return;
+        audio.pause();
+        clearSampleTimer();
+        setStatus('Paused');
+      }
+
+      function stopAudio() {
+        if (!audio) return;
+        audio.pause();
+        audio.currentTime = 0;
+        clearSampleTimer();
+        setStatus('Stopped');
+      }
+
+      // Attach handlers (unobtrusive)
+      playBtn && playBtn.addEventListener('click', playSample);
+      pauseBtn && pauseBtn.addEventListener('click', pauseAudio);
+      stopBtn && stopBtn.addEventListener('click', stopAudio);
+
+      // Clear timers on audio pause/ended
+      audio && audio.addEventListener('pause', () => {
+        // If paused before timer ended, clear timer
+        clearSampleTimer();
+      });
+      audio && audio.addEventListener('ended', () => {
+        clearSampleTimer();
+        setStatus('Playback finished');
+      });
+
+      // Stop audio when navigating away
+      window.addEventListener('pagehide', () => { stopAudio(); });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Registration Form</title>
+    <style>
+        body {
+            background-color: #f5f5f5;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        form {
+            background-color: white;
+            padding: 20px;
+            margin: 50px auto;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #ea696b;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 95%;
+        }
+        button:hover {
+            background-color: #6f0d15d0;
+        }
+    </style>
+</head>
+<body>
+    <h2>User Registration</h2>
+    <form>
+        <label>Full Name:</label><br>
+        <input type="text" placeholder="Enter your name" required><br>
+        
+        <label>Email:</label><br>
+        <input type="email" placeholder="Enter your email" required><br>
+        
+        <label>Password:</label><br>
+        <input type="password" placeholder="Enter your password" required><br>
+        
+        <label>Confirm Password:</label><br>
+        <input type="password" placeholder="Confirm password" required><br>
+        
+        <button type="submit">Register</button>
+    </form>
+</body>
+</html>

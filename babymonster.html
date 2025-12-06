@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BABYMONSTER — Simple Div Layout</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>BABYMONSTER</title>
+<style>
+  body{font-family:Arial, sans-serif;background:#f4f6f9;padding:20px;color:#111}
+  .controls{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+  .controls input[type="search"]{padding:8px;border-radius:8px;border:1px solid #ddd;width:260px}
+  .controls label{display:flex;gap:6px;align-items:center}
+  .wrap{display:grid;grid-template-columns:1fr 360px;gap:18px;max-width:1000px;margin:0 auto}
+  .cards{display:flex;flex-direction:column;gap:12px}
+  .member-card{background:#fff;padding:12px;border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.06);display:flex;gap:12px;align-items:center}
+  .avatar{width:64px;height:64px;border-radius:8px;background:#eee;object-fit:cover}
+  .member-info h3{margin:0;font-size:16px}
+  .member-info p{margin:4px 0 0;color:#666;font-size:14px}
+  .no-results{padding:14px;text-align:center;color:#666}
+  @media (max-width:900px){.wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+  <h1>BABYMONSTER searchup</h1>
+
+  <div class="controls">
+    <input id="search" type="search" placeholder="search " />
+
+    <label><input type="checkbox" class="pos-checkbox" value="vocal"> Vocal</label>
+    <label><input type="checkbox" class="pos-checkbox" value="rapper"> Rapper</label>
+    <label><input type="checkbox" class="pos-checkbox" value="dancer"> Dancer</label>
+
+    <button id="clearBtn">Clear</button>
+  </div>
+<header>
+    <h1>BABYMONSTER</h1>
+  </header>
+  <div class="wrap">
+    <div class="cards" id="cards">
+      <!-- example cards with data attributes for filtering -->
+      <div class="member-card" data-name="Ruka" data-positions="rapper,dancer">
+        <img class="avatar" src="https://ygfamily.com/contents/images/2025/10/01_ruka_1.jpg" alt="Ruka">
+        <div class="member-info">
+          <h3>Ruka</h3>
+          <p>Rapper, Main Dancer</p>
+        </div>
+      </div>
+
+      <div class="member-card" data-name="Pharita" data-positions="vocal,visual">
+        <img class="avatar" src="https://ygfamily.com/contents/images/2025/10/02_pharita_1.jpg" alt="Pharita">
+        <div class="member-info">
+          <h3>Pharita</h3>
+          <p>Vocalist, Visual</p>
+        </div>
+      </div>
+
+      <div class="member-card" data-name="Asa" data-positions="rapper,dancer,ace">
+        <img class="avatar" src="https://ygfamily.com/contents/images/2025/10/03_asa_1.jpg" alt="Asa">
+        <div class="member-info">
+          <h3>Asa</h3>
+          <p>Main Rapper, Dancer</p>
+        </div>
+      </div>
+
+      <div class="member-card" data-name="Ahyeon" data-positions="vocal,center">
+        <img class="avatar" src="https://ygfamily.com/contents/images/2025/10/04_ahyeon_1.jpg" alt="Ahyeon">
+        <div class="member-info">
+          <h3>Ahyeon</h3>
+          <p>Center, Vocalist</p>
+        </div>
+      </div>
+
+      <div class="member-card" data-name="Rami" data-positions="vocal">
+        <img class="avatar" src="https://ygfamily.com/contents/images/2024/11/rami_1.jpg" alt="Rami">
+        <div class="member-info">
+          <h3>Rami</h3>
+          <p>Main/Lead Vocalist</p>
+        </div>
+      </div>
+
+      <div class="member-card" data-name="Rora" data-positions="vocal,dancer">
+        <img class="avatar" src="https://ygfamily.com/contents/images/2025/10/05_rora_1.jpg" alt="Rora">
+        <div class="member-info">
+          <h3>Rora</h3>
+          <p>Vocalist, Dancer</p>
+        </div>
+      </div>
+
+      <div class="member-card" data-name="Chiquita" data-positions="rapper,vocal">
+        <img class="avatar" src="https://ygfamily.com/contents/images/2025/10/06_chiquita_1.jpg" alt="Chiquita">
+        <div class="member-info">
+          <h3>Chiquita</h3>
+          <p>Rapper, Vocalist (Maknae)</p>
+        </div>
+      </div>
+
+      <div id="noResults" class="no-results" style="display:none">No results found</div>
+    </div>
+
+    <aside style="background:#fff;padding:12px;border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.06)">
+      <h3>Tips</h3>
+      <p style="color:#666">Type a name or position. Use checkboxes to require positions. Clear button removes filters.</p>
+    </aside>
+  </div>
+
+<script>
+  const searchInput = document.getElementById('search');
+  const checkboxes = Array.from(document.querySelectorAll('.pos-checkbox'));
+  const cards = Array.from(document.querySelectorAll('.member-card'));
+  const clearBtn = document.getElementById('clearBtn');
+  const noResults = document.getElementById('noResults');
+
+  function filterCards() {
+    const q = searchInput.value.trim().toLowerCase();
+    const checked = checkboxes.filter(c => c.checked).map(c => c.value);
+
+    let shown = 0;
+    cards.forEach(card => {
+      const name = (card.dataset.name || '').toLowerCase();
+      const positions = (card.dataset.positions || '').toLowerCase().split(',');
+
+      
+      const textMatch = q === '' || name.includes(q) || positions.some(p => p.includes(q));
+
+     
+      const posMatch = checked.length === 0 || checked.every(val => positions.includes(val));
+
+      if (textMatch && posMatch) {
+        card.style.display = 'flex';
+        shown++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    noResults.style.display = shown === 0 ? 'block' : 'none';
+  }
+
+  
+  searchInput.addEventListener('input', filterCards);
+  checkboxes.forEach(cb => cb.addEventListener('change', filterCards));
+
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    checkboxes.forEach(cb => cb.checked = false);
+    filterCards();
+  });
+
+  filterCards();
+</script>
+
+</body>
+
+
+  <style>
+    :root{
+      --bg:#dedede; --card:#d20e0e; --muted:#000000;
+    }
+    body{
+      margin:0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:#111;
+      padding:20px;
+    }
+
+    .wrap{
+      max-width:1000px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:18px;
+      align-items:start;
+    }
+
+    header{
+      grid-column: 1 / -1;
+      text-align:center;
+      margin-bottom:6px;
+    }
+    h1{margin:6px 0 12px;font-size:26px}
+    p.lead{margin:0;color:var(--muted)}
+
+    /* left column */
+    .cards { display:flex; flex-direction:column; gap:14px; }
+
+    .member-card{
+      background:var(--card);
+      padding:12px;
+      border-radius:10px;
+      box-shadow:0 6px 16px rgba(20,30,40,0.06);
+    }
+    .member-row{display:flex;gap:12px;align-items:center}
+    .avatar{
+      width:72px; height:72px; border-radius:8px; object-fit:cover;
+      flex:0 0 72px; background:#eee;
+    }
+    .member-info h3{margin:0 0 6px;font-size:16px}
+    .member-info p{margin:0;color:var(--muted);font-size:14px}
+
+    /* right column (media) */
+    .media-card{
+      background:var(--card);
+      padding:12px;
+      border-radius:10px;
+      box-shadow:0 6px 16px rgba(20,30,40,0.06);
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .video-wrap{position:relative;padding-top:56.25%;overflow:hidden;border-radius:8px}
+    .video-wrap iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0}
+     
+audio{width:100%}
+
+    
+    @media (max-width:900px){
+      .wrap{grid-template-columns:1fr;padding:10px}
+      .media-card{order:-1}
+    }
+  </style>
+</head>
+<body> 
+
+    <aside class="media-card">
+      <div>
+        <h3 style="margin:0 0 6px">Music Video</h3>
+        <div class="video-wrap">
+          
+         <iframe width="928" height="522" src="https://www.youtube.com/embed/wlHwjkYpSr0?list=RDwlHwjkYpSr0" title="BABYMONSTER - ‘WE GO UP’ M/V" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="margin:0 0 6px">Audio Preview</h3>
+        <audio controls preload="none">
+          <source src="https://example.com/babymonster-audio.mp3" type="audio/mpeg">
+          Your browser does not support audio.
+        </audio>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>

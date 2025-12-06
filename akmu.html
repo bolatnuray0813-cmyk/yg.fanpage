@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AKMU — Akdong Musician</title>
+  <meta name="description" content="AKMU (Akdong Musician) — official fan page: group photo, members, audio sample and video. Accessible and responsive." />
+  <meta name="author" content="Your Name" />
+
+  <style>
+    :root{
+      --bg:#f7f6f4;
+      --card:#ffffff;
+      --muted:#6b6b6b;
+      --accent:#c77b3a;
+      --radius:12px;
+      --max-width:1100px;
+      --gap:1rem;
+      --shadow: 0 6px 18px rgba(10,10,10,.07);
+      --focus: 3px solid rgba(0,123,255,.18);
+    }
+
+    /* Reset-ish */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #fbf8f4 0%, #f0ebe5 100%);
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:2rem;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+    }
+
+    .site {
+      width:100%;
+      max-width:var(--max-width);
+      margin:0 auto;
+    }
+
+    /* Accessibility: skip link */
+    .skip-link{
+      position:absolute;
+      left:-9999px;
+      top:auto;
+      width:1px;height:1px;overflow:hidden;
+    }
+    .skip-link:focus{
+      left:1rem;top:1rem;width:auto;height:auto;padding:.5rem .75rem;background:#000;color:#fff;border-radius:6px;z-index:9999;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:var(--gap);
+      margin-bottom:1rem;
+    }
+    header h1{
+      margin:0;
+      font-size:1.4rem;
+      letter-spacing:.2px;
+    }
+    header p{
+      margin:0;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:var(--gap);
+      align-items:start;
+    }
+
+    @media (max-width:900px){
+      .grid{grid-template-columns:1fr}
+    }
+
+    .card{
+      background:var(--card);
+      padding:1.1rem;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+
+    .hero-figure{
+      display:flex;
+      gap:.9rem;
+      align-items:flex-start;
+      flex-wrap:wrap;
+    }
+
+    figure.media{
+      margin:0;
+      width:100%;
+      border-radius:10px;
+      overflow:hidden;
+      display:block;
+    }
+    figure.media img{
+      display:block;
+      width:100%;
+      height:auto;
+      object-fit:cover;
+    }
+    figcaption{
+      padding:.6rem .75rem;
+      background:linear-gradient(180deg, rgba(0,0,0,.02), rgba(0,0,0,.01));
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    h2{margin:.25rem 0 0;font-size:1.05rem}
+    p{margin:.45rem 0;color:#333}
+
+    /* Members list */
+    .members{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+    .member{display:flex;gap:.6rem;align-items:center}
+    .member img{width:56px;height:56px;border-radius:8px;object-fit:cover;flex:0 0 56px}
+    .member strong{display:block}
+
+    /* Audio and video */
+    .controls-row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:.6rem}
+    audio{width:100%;max-width:100%}
+
+    /* Responsive video wrapper */
+    .video-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px}
+    .video-wrap iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0}
+
+    a{color:var(--accent)}
+    a:focus{outline:var(--focus);outline-offset:3px;border-radius:6px}
+
+    /* Focus visible for keyboard users */
+    :focus{outline:none}
+    :focus-visible{outline:var(--focus);outline-offset:3px;border-radius:6px}
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion:reduce){
+      *{transition:none!important}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="site" id="main">
+    <header>
+      <div>
+        <h1>AKMU <small style="font-weight:400;color:var(--muted);display:block">Akdong Musician — YG Entertainment</small></h1>
+      </div>
+      <div>
+        <p>Members: Lee Chan-hyuk &amp; Lee Su-hyun</p>
+      </div>
+    </header>
+
+    <section class="grid" aria-labelledby="about-heading">
+      <!-- Main column -->
+      <div>
+        <!-- Group photo / hero -->
+        <article class="card" aria-labelledby="group-photo-heading">
+          <h2 id="group-photo-heading">Group Photo</h2>
+
+          <!-- Figure with caption and responsive image (use your optimized images or add srcset) -->
+          <figure class="media">
+            <img
+              src="https://avatars.mds.yandex.net/i?id=9e0ef1bee564718403c6e678adf32500b504cbf6-12543315-images-thumbs&n=13"
+              alt="AKMU (Lee Chan-hyuk and Lee Su-hyun) group photo"
+              loading="lazy"
+              width="1200"
+              height="675"
+            >
+            <figcaption>AKMU — Lee Chan-hyuk (left) and Lee Su-hyun (right). Photo credit: source</figcaption>
+          </figure>
+        </article>
+
+        <!-- About -->
+        <article class="card" aria-labelledby="about-heading">
+          <h2 id="about-heading">About AKMU</h2>
+          <p><strong>AKMU</strong> (Akdong Musician) is a South Korean sibling duo signed to YG Entertainment. Their music blends folk, pop and contemporary songwriting; Lee Chan-hyuk is the primary songwriter and producer, while Lee Su-hyun is the main vocalist.</p>
+        </article>
+
+        <!-- Audio -->
+        <article class="card" aria-labelledby="audio-heading">
+          <h2 id="audio-heading">Music (Audio sample)</h2>
+
+          <!-- Provide metadata preload instead of autoplay for accessibility -->
+          <audio controls preload="metadata">
+            <!-- Replace with an actual hosted file or streaming URL -->
+            <source src="song.mp3" type="audio/mpeg">
+            Your browser does not support the audio element. <a href="song.mp3">Download audio</a>.
+          </audio>
+
+          <!-- Transcription / accessibility note -->
+          <p style="margin-top:.6rem;color:var(--muted);font-size:.95rem">
+            If you need a transcript or captions for this audio, <a href="#transcript">click here</a> (add a transcript file or block at the bottom).
+          </p>
+        </article>
+
+        <!-- Video -->
+        <article class="card" aria-labelledby="video-heading">
+          <h2 id="video-heading">Music Video</h2>
+
+          <!-- Responsive YouTube embed; replace VIDEO_ID with a real ID -->
+          <div class="video-wrap" role="region" aria-label="Official Music Video">
+            <iframe
+              src="https://www.youtube.com/embed/VIDEO_ID?rel=0"
+              title="AKMU — Official Music Video"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <p style="margin-top:.6rem;color:var(--muted);font-size:.95rem">
+            Video hosted on YouTube. If video unavailable, <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">open on YouTube</a>.
+          </p>
+        </article>
+      </div>
+
+      <!-- Side column -->
+      <aside>
+        <div class="card" aria-labelledby="members-heading">
+          <h2 id="members-heading">Members</h2>
+          <ul class="members" aria-label="AKMU members">
+            <li class="member">
+              <img src="https://placehold.co/200x200?text=Chanhyuk" alt="Lee Chan-hyuk portrait" loading="lazy" width="200" height="200">
+              <div>
+                <strong>Lee Chan-hyuk</strong>
+                <div style="color:var(--muted);font-size:.95rem">Songwriter &amp; Producer</div>
+              </div>
+            </li>
+
+            <li class="member">
+              <img src="https://placehold.co/200x200?text=SuHyun" alt="Lee Su-hyun portrait" loading="lazy" width="200" height="200">
+              <div>
+                <strong>Lee Su-hyun</strong>
+                <div style="color:var(--muted);font-size:.95rem">Main Vocalist</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card" aria-labelledby="links-heading">
+          <h2 id="links-heading">Useful Links</h2>
+          <ul style="margin:0;padding-left:1rem;color:var(--muted)">
+            <li><a href="#" rel="noopener noreferrer">Official site</a></li>
+            <li><a href="#" rel="noopener noreferrer">Discography</a></li>
+            <li><a href="#" rel="noopener noreferrer">Tour dates</a></li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Optional: transcript placeholder -->
+    <section id="transcript" class="card" aria-labelledby="transcript-heading" style="margin-top:1rem">
+      <h2 id="transcript-heading">Audio Transcript (sample)</h2>
+      <p style="color:var(--muted)">Add a full transcript of the audio here so people who use screen readers or have hearing impairments can access the content.</p>
+    </section>
+
+    <footer style="margin-top:1rem;color:var(--muted);font-size:.95rem;text-align:center">
+      © <span id="year"></span> AKMU fan page — created by you
+    </footer>
+  </div>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // If you plan to progressively enhance, add JS here (no required JS for core functionality).
+    // Example: Add keyboard focus outline on elements for accessibility (handled by :focus-visible in CSS).
+  </script>
+</body>
+</html>
